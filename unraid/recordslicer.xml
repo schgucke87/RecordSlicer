@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>RecordSlicer</Name>
+  <Repository>ghcr.io/schgucke87/recordslicer:latest</Repository>
+  <Registry>https://github.com/schgucke87/RecordSlicer/pkgs/container/recordslicer</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/schgucke87/RecordSlicer/issues</Support>
+  <Project>https://github.com/schgucke87/RecordSlicer</Project>
+  <Overview>Vinyl-Aufnahmen im Browser schneiden, säubern und mit Discogs-Daten taggen. Findet Titelgrenzen anhand der Pausen und der Discogs-Laufzeiten, entfernt Knackser und exportiert FLAC, ALAC, WAV, MP3 oder AAC mit Tags und Cover.&#xD;
+&#xD;
+Digitize vinyl in the browser: split recordings into tracks, remove clicks, tag with Discogs data and export. The user interface is in German.</Overview>
+  <Category>MediaApp:Music Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8000]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/schgucke87/RecordSlicer/main/unraid/recordslicer.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/schgucke87/RecordSlicer/main/unraid/icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <Config Name="Web-Port" Target="8000" Default="8000" Mode="tcp" Description="Port der Weboberfläche" Type="Port" Display="always" Required="true" Mask="false">8000</Config>
+  <Config Name="Daten" Target="/data" Default="/mnt/user/appdata/recordslicer" Mode="rw" Description="Aufnahmen und Projekte. Eine Plattenseite belegt bis zu 1,5 GB, bei wenig Platz auf dem Cache einen anderen Share wählen." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/recordslicer</Config>
+  <Config Name="Musikbibliothek" Target="/music" Default="" Mode="rw" Description="Optional: Ordner, in den fertige Alben direkt kopiert werden, z. B. /mnt/user/music" Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="Passwort" Target="APP_PASSWORD" Default="" Mode="" Description="Optional: Passwortschutz, Benutzername beliebig. Unbedingt setzen, wenn die App von außen erreichbar ist." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Discogs-Token" Target="DISCOGS_TOKEN" Default="" Mode="" Description="Optional: Token von discogs.com/settings/developers. Lässt sich auch in der App eintragen." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="Benutzer-ID (Unraid: 99 = nobody)" Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Gruppen-ID (Unraid: 100 = users)" Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="UMASK" Target="UMASK" Default="000" Mode="" Description="Rechte neuer Dateien" Type="Variable" Display="advanced" Required="false" Mask="false">000</Config>
+</Container>

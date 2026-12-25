@@ -25,12 +25,23 @@ Ohne Docker (Python ab 3.11 und ffmpeg nötig):
     pip install -r requirements.txt
     uvicorn app.main:app --port 8000
 
+## Unraid
+
+Im Unraid-Terminal das Template laden:
+
+    wget -O /boot/config/plugins/dockerMan/templates-user/my-RecordSlicer.xml \
+      https://raw.githubusercontent.com/schgucke87/RecordSlicer/main/unraid/recordslicer.xml
+
+Danach unter **Docker → Add Container** bei „Template“ **RecordSlicer** auswählen, Pfade prüfen
+und **Apply** klicken. Die Dateien gehören `nobody:users` (99:100).
+
 ## Konfiguration (Umgebungsvariablen)
 
 | Variable | Bedeutung |
 |---|---|
 | `DATA_DIR` | Ablage für Aufnahmen und Projekte, im Container `/data` |
-| `MUSIC_DIR` | Musikbibliothek, in die der Export kopieren darf |
+| `MUSIC_DIR` | Musikbibliothek für den Export. In Docker reicht es, einen Ordner als `/music` einzubinden |
+| `PUID`, `PGID`, `UMASK` | Benutzer, Gruppe und Rechte der Dateien (nur Docker; Standard 1000, 1000, 022) |
 | `APP_PASSWORD` | Passwortschutz (Benutzername beliebig). Ohne ihn hat jeder im Netz Zugriff |
 | `DISCOGS_TOKEN` | Alternative zum Eintrag in den Einstellungen |
 
