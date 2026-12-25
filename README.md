@@ -1,0 +1,48 @@
+# RecordSlicer
+
+Vinyl-Aufnahmen im Browser schneiden, säubern und mit Discogs-Daten taggen.
+So läuft es ab:
+
+1. **Aufnahme**: Datei importieren (WAV, FLAC, AIFF, MP3 …) oder direkt über den Audio-Eingang aufnehmen
+2. **Titelliste**: Suche bei Discogs nach Name, Barcode, Katalognummer oder Link; Cover inklusive
+3. **Schneiden**: Titelgrenzen automatisch finden und auf der Wellenform nachziehen
+4. **Säubern**: Knackser, Rumpeln, Rauschen, Netzbrummen; mit Vorschau und „Nur das Entfernte“
+5. **Export**: FLAC, Apple Lossless, WAV, MP3 oder AAC mit Tags und Cover, als ZIP oder in die Musikbibliothek
+
+Das Original wird nie verändert.
+
+## Starten
+
+    git clone https://github.com/schgucke87/RecordSlicer.git
+    cd RecordSlicer
+    docker compose up -d --build
+
+Danach http://localhost:8000 öffnen. Unter „Einstellungen“ ein Discogs-Token eintragen
+(https://www.discogs.com/settings/developers, „Generate new token“).
+
+Ohne Docker (Python ab 3.11 und ffmpeg nötig):
+
+    pip install -r requirements.txt
+    uvicorn app.main:app --port 8000
+
+## Konfiguration (Umgebungsvariablen)
+
+| Variable | Bedeutung |
+|---|---|
+| `DATA_DIR` | Ablage für Aufnahmen und Projekte, im Container `/data` |
+| `MUSIC_DIR` | Musikbibliothek, in die der Export kopieren darf |
+| `APP_PASSWORD` | Passwortschutz (Benutzername beliebig). Ohne ihn hat jeder im Netz Zugriff |
+| `DISCOGS_TOKEN` | Alternative zum Eintrag in den Einstellungen |
+
+## Gut zu wissen
+
+- Aufnehmen im Browser geht nur über HTTPS oder `localhost`. Der Plattenspieler hängt an dem
+  Rechner, auf dem der Browser läuft.
+- Hinter einem Reverse Proxy muss das Upload-Limit hoch genug sein
+  (nginx: `client_max_body_size 4g;`).
+- Platzbedarf: eine Seite mit 22 Minuten braucht bei 96 kHz/24 Bit rund 760 MB, gesäubert noch
+  einmal so viel.
+
+## Tests
+
+    pip install pytest && python -m pytest tests

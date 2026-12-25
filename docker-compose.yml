@@ -1,0 +1,15 @@
+services:
+  recordslicer:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+      # Musikbibliothek für den direkten Export (optional, mit MUSIC_DIR zusammen einschalten)
+      # - /pfad/zur/musik:/music
+    environment:
+      TZ: Europe/Berlin
+      # MUSIC_DIR: /music
+      # APP_PASSWORD: bitte-setzen      # nötig, sobald die App aus dem Internet erreichbar ist
+      # DISCOGS_TOKEN: ...              # geht auch in den Einstellungen der App
