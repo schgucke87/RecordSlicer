@@ -1,4 +1,6 @@
 'use strict';
+// Die AGPL verlangt, dass Nutzer an den Quellcode der laufenden Fassung kommen
+const SOURCE = 'https://github.com/schgucke87/RecordSlicer';
 const $ = s => document.querySelector(s), main = $('#main'), player = $('#player');
 const STEPS = [['aufnahme', 'Aufnahme'], ['titel', 'Titelliste'], ['schnitt', 'Schneiden'], ['klang', 'Säubern'], ['export', 'Export']];
 const S = {album: null, step: '', rec: null, wave: null, settings: {}, peaks: {}, undo: [], redo: [], jobs: {}, query: null};
@@ -102,7 +104,8 @@ async function openSettings() {
   const s = S.settings = await api('/settings');
   const inp = h('input', {type: 'password', autocomplete: 'off', placeholder: s.has_token ? 'Token ist hinterlegt' : 'Token einfügen', disabled: s.token_from_env});
   const v = await dialog('Einstellungen', [field('Discogs-Token', inp),
-    h('p', {cls: 'small soft', style: 'margin-top:8px'}, s.token_from_env ? 'Das Token ist über die Umgebungsvariable DISCOGS_TOKEN gesetzt.' : ['Auf ', h('a', {href: 'https://www.discogs.com/settings/developers', target: '_blank', rel: 'noopener'}, 'discogs.com/settings/developers'), ' „Generate new token“ wählen und hier einfügen. Es bleibt auf deinem Server.'])],
+    h('p', {cls: 'small soft', style: 'margin-top:8px'}, s.token_from_env ? 'Das Token ist über die Umgebungsvariable DISCOGS_TOKEN gesetzt.' : ['Auf ', h('a', {href: 'https://www.discogs.com/settings/developers', target: '_blank', rel: 'noopener'}, 'discogs.com/settings/developers'), ' „Generate new token“ wählen und hier einfügen. Es bleibt auf deinem Server.']),
+    h('p', {cls: 'small soft'}, 'RecordSlicer ist freie Software unter der AGPL-3.0. ', h('a', {href: SOURCE, target: '_blank', rel: 'noopener'}, 'Quellcode'))],
     s.token_from_env ? [['Schließen', null]] : [['Speichern', () => inp.value.trim(), 'main'], ['Abbrechen', null]]);
   if (v) await guard(async () => { S.settings = await api('/settings', 'PUT', {discogs_token: v}); toast('Token gespeichert'); })();
 }

@@ -57,3 +57,18 @@ und **Apply** klicken. Die Dateien gehören `nobody:users` (99:100).
 ## Tests
 
     pip install pytest && python -m pytest tests
+
+## Lizenz
+
+RecordSlicer steht unter der [GNU Affero General Public License, Version 3](LICENSE) (AGPL-3.0-only).
+Wer eine geänderte Fassung weitergibt oder als Onlinedienst anbietet, muss deren Quellcode zugänglich
+machen. Dazu bitte auch den Link „Quellcode“ in den Einstellungen anpassen (`static/app.js`).
+
+Verwendete Software mit eigener Lizenz, unter anderem:
+
+- [Mutagen](https://github.com/quodlibet/mutagen): GPL-2.0-or-later, schreibt die Tags
+- [FFmpeg](https://ffmpeg.org): läuft als eigenes Programm. Das Docker-Image enthält das
+  Debian-Paket (GPL), Quellcode unter https://packages.debian.org/source/trixie/ffmpeg
+- libsndfile (über [python-soundfile](https://github.com/bastibe/python-soundfile)): LGPL-2.1-or-later
+
+Titeldaten und Cover stammen von Discogs. Dieses Projekt steht in keiner Verbindung zu Discogs.

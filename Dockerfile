@@ -1,9 +1,11 @@
 FROM python:3.13-slim
-LABEL org.opencontainers.image.source=https://github.com/schgucke87/RecordSlicer
+LABEL org.opencontainers.image.source=https://github.com/schgucke87/RecordSlicer \
+      org.opencontainers.image.licenses=AGPL-3.0-only
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
 WORKDIR /srv
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+COPY LICENSE README.md ./
 COPY entrypoint.sh /entrypoint.sh
 COPY app app
 COPY static static
