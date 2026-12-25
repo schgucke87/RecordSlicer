@@ -25,7 +25,7 @@ jobs:
       - name: Start mit Unraid-Rechten
         run: |
           mkdir -p /tmp/d /tmp/m
-          docker run -d --name t -p 8000:8000 -e PUID=99 -e PGID=100 -e UMASK=000 \
+          docker run -d --name probe -p 8000:8000 -e PUID=99 -e PGID=100 -e UMASK=000 \
             -v /tmp/d:/data -v /tmp/m:/music "$IMAGE:test"
           for i in $(seq 30); do curl -sf localhost:8000/api/settings && break; sleep 1; done
           curl -sf localhost:8000/api/settings | grep '"music_dir":true'
@@ -33,7 +33,7 @@ jobs:
           test "$(stat -c %u:%g /tmp/d/albums/*/album.json)" = 99:100
       - name: Protokoll bei Fehler
         if: failure()
-        run: docker logs t || true
+        run: docker logs probe || true
       - name: Veröffentlichen
         if: github.event_name != 'pull_request'
         run: |
